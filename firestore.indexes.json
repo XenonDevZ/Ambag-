@@ -1,0 +1,14 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "challengeEntries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "campusId",      "order": "ASCENDING"  },
+        { "fieldPath": "status",        "order": "ASCENDING"  },
+        { "fieldPath": "submittedAtMs", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

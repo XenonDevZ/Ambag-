@@ -1,0 +1,622 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'BatangasBold';
+  src: url('/assets/fonts/Batangas Bold 700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   AMBAG+ DESIGN TOKENS
+   ─ Default      : "forest"  (Light Mode — dark sidebar · mint · white canvas)
+   ─ data-theme="meadow"  (Dark Mode  — Claude.ai dark)
+   ─ data-theme="arcade"  (Arcade Mode — ARC UI: deep purple · neon cyan/yellow)
+   ─ data-theme="nationalu" (National U — navy blue · gold · white)
+   All components reference var(--*) only.
+═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Canvas ── */
+  --background:             #ffffff;
+  --background-subtle:      #f4f8f3;
+  --surface:                #ffffff;
+  --surface-alt:            #eef6ec;
+
+  /* ── Brand greens ── */
+  --brand-primary:          #1f5c1a;
+  --brand-primary-dark:     #163d12;
+  --brand-primary-light:    #2d7a25;
+  --brand-accent:           #5abf4e;
+  --brand-accent-muted:     #a8d9a2;
+  --brand-mint:             #8fe08a;
+
+  /* ── Text ── */
+  --text-primary:           #1a2e1a;
+  --text-secondary:         #2e5c2e;
+  --text-muted:             #6a9e6a;
+  --text-inverse:           #ffffff;
+  --text-teal:              #3d9e8a;
+
+  /* ── Borders ── */
+  --border:                 #c8e4c4;
+  --border-subtle:          #e4f0e2;
+  --border-strong:          #1f5c1a;
+
+  /* ── Top Navbar ── */
+  --nav-bg:                 #ffffff;
+  --nav-border:             #e0eede;
+  --nav-text:               #1a2e1a;
+  --nav-text-muted:         #6a9e6a;
+  --nav-shadow:             0 1px 4px rgba(0,0,0,0.07);
+
+  /* ── Left Sidebar ── */
+  --sidebar-bg:             #1a2e1a;
+  --sidebar-border:         #253d25;
+  --sidebar-text:           #4db89a;
+  --sidebar-icon-filter:    invert(65%) sepia(40%) saturate(400%) hue-rotate(130deg) brightness(95%);
+  --sidebar-active-bg:      rgba(77,184,154,0.13);
+  --sidebar-active-text:    #7dd9c0;
+  --sidebar-active-border:  #4db89a;
+  --sidebar-divider:        #253d25;
+  --sidebar-branch-text:    #4db89a;
+  --sidebar-branch-dot:     #2d5c3a;
+  --sidebar-section-label:  #2d5c3a;
+  --sidebar-profile-bg:     rgba(77,184,154,0.08);
+  --sidebar-profile-border: #2d5c3a;
+  --sidebar-profile-text:   #7dd9c0;
+  --sidebar-profile-arrow:  #4db89a;
+
+  /* ── Story strip ── */
+  --story-tile-bg:          #8fe08a;
+  --story-tile-border:      #5abf4e;
+  --story-add-bg:           #6dd46a;
+  --story-add-icon:         #ffffff;
+  --story-ring-active:      #1f5c1a;
+  --story-ring-seen:        #a8d9a2;
+
+  /* ── Cards ── */
+  --card-bg:                #ffffff;
+  --card-border:            #c8e4c4;
+  --card-shadow:            0 2px 10px rgba(31,92,26,0.07);
+  --card-shadow-hover:      0 6px 22px rgba(31,92,26,0.13);
+  --card-header-bg:         #1f5c1a;
+  --card-header-text:       #ffffff;
+
+  /* ── Leaderboard ── */
+  --lb-name-color:          #1a2e1a;
+  --lb-pts-color:           #1f5c1a;
+  --lb-dash-color:          #1f5c1a;
+  --lb-gold:                #d4940a;
+  --lb-silver:              #7a8e96;
+  --lb-bronze:              #8a5020;
+
+  /* ── Post composer ── */
+  --composer-border:        #c8e4c4;
+  --composer-bg:            #f4f8f3;
+  --composer-placeholder:   #8ab08a;
+  --composer-submit-bg:     #1f5c1a;
+  --composer-submit-text:   #ffffff;
+  --composer-attach-bg:     #eef6ec;
+  --composer-attach-border: #c8e4c4;
+  --composer-attach-text:   #2e5c2e;
+
+  /* ── Status tiers ── */
+  --tier-rising-star:       #FCC30B;
+  --tier-contributor:       #4C9F38;
+  --tier-advocate:          #26BDE2;
+  --tier-ambassador:        #FF3A21;
+  --tier-catalyst:          #A21942;
+
+  /* ── Radii ── */
+  --radius-sm:              6px;
+  --radius-md:              12px;
+  --radius-lg:              16px;
+  --radius-xl:              22px;
+  --radius-pill:            999px;
+
+  /* ── Fonts ── */
+  --font-display:           'BatangasBold', sans-serif;
+  --font-body:              'Inter', system-ui, sans-serif;
+  --font-sans:              var(--font-geist-sans);
+  --font-mono:              var(--font-geist-mono);
+  --font-batangas:          'BatangasBold', sans-serif;
+  --font-inter:             'Inter', sans-serif;
+
+  /* ── On-surface adaptive text ── */
+  --text-on-surface-primary:   #1a2e1a;
+  --text-on-surface-secondary: #2e5c2e;
+  --text-on-surface-muted:     #5a8a5a;
+  --text-on-surface-faint:     #7aaa7a;
+
+  /* ── Frame / card surface helpers ── */
+  --surface-gloss:             rgba(0, 0, 0, 0.03);
+  --frame-card-bg-idle:        rgba(0, 0, 0, 0.02);
+  --frame-card-border-idle:    rgba(0, 0, 0, 0.12);
+  --frame-card-shadow-idle:    0 2px 10px rgba(0, 0, 0, 0.08);
+  --frame-card-shadow-active:  0 8px 24px rgba(0, 0, 0, 0.15);
+
+  /* ── Light-theme white-text safety overrides ── */
+  --safe-white:              #1a2e1a;
+  --safe-white-secondary:    #2e5c2e;
+  --safe-white-muted:        #5a8a5a;
+  --safe-white-faint:        #7aaa7a;
+
+  --theme-is-light:          1;
+
+  /* ── Streak Modal ── */
+  --streak-modal-shell-border:      #c8e4c4;
+  --streak-modal-shell-shadow:      0 2px 10px rgba(31,92,26,0.07);
+  --streak-modal-divider:           #e4f0e2;
+  --streak-modal-progress-track:    #eef6ec;
+  --streak-modal-progress-border:   #c8e4c4;
+  --streak-modal-tile-bg:           #f4f8f3;
+  --streak-modal-tile-border:       #c8e4c4;
+  --streak-modal-tile-completed-bg: #eef6ec;
+  --streak-modal-footer-bg:         #eef6ec;
+  --streak-modal-footer-border:     #e4f0e2;
+  --streak-modal-section-label:     #6a9e6a;
+  --streak-modal-close-border:      #c8e4c4;
+  --streak-modal-close-hover-bg:    #e4f0e2;
+}
+
+/* ══════════════════════════════════════════════════════
+   SKIN: "meadow" — Dark Mode (Claude.ai style)
+══════════════════════════════════════════════════════ */
+[data-theme="meadow"] {
+  --background:             #1c1c1e;
+  --background-subtle:      #232325;
+  --surface:                #2a2a2d;
+  --surface-alt:            #323236;
+
+  --brand-primary:          #5ec9ab;
+  --brand-primary-dark:     #44b393;
+  --brand-primary-light:    #7edfc0;
+  --brand-accent:           #5abf4e;
+  --brand-accent-muted:     #2a4a3a;
+  --brand-mint:             #3d7a6a;
+
+  --text-primary:           #ececec;
+  --text-secondary:         #ababab;
+  --text-muted:             #717171;
+  --text-inverse:           #1c1c1e;
+  --text-teal:              #5ec9ab;
+
+  --border:                 #3a3a3e;
+  --border-subtle:          #2c2c30;
+  --border-strong:          #5ec9ab;
+
+  --nav-bg:                 #1c1c1e;
+  --nav-border:             #2e2e32;
+  --nav-text:               #ececec;
+  --nav-text-muted:         #717171;
+  --nav-shadow:             0 1px 6px rgba(0,0,0,0.5);
+
+  --sidebar-bg:             #232325;
+  --sidebar-border:         #2e2e32;
+  --sidebar-text:           #5ec9ab;
+  --sidebar-icon-filter:    invert(70%) sepia(30%) saturate(450%) hue-rotate(130deg) brightness(100%);
+  --sidebar-active-bg:      rgba(94,201,171,0.12);
+  --sidebar-active-text:    #7edfc0;
+  --sidebar-active-border:  #5ec9ab;
+  --sidebar-divider:        #2e2e32;
+  --sidebar-branch-text:    #5ec9ab;
+  --sidebar-branch-dot:     #3a5a4e;
+  --sidebar-section-label:  #3a5a4e;
+  --sidebar-profile-bg:     rgba(94,201,171,0.07);
+  --sidebar-profile-border: #3a3a3e;
+  --sidebar-profile-text:   #7edfc0;
+  --sidebar-profile-arrow:  #5ec9ab;
+
+  --story-tile-bg:          #2a2a2d;
+  --story-tile-border:      #5ec9ab;
+  --story-add-bg:           #323236;
+  --story-add-icon:         #5ec9ab;
+  --story-ring-active:      #5ec9ab;
+  --story-ring-seen:        #3a3a3e;
+
+  --card-bg:                #2a2a2d;
+  --card-border:            #3a3a3e;
+  --card-shadow:            0 2px 12px rgba(0,0,0,0.4);
+  --card-shadow-hover:      0 6px 24px rgba(0,0,0,0.55);
+  --card-header-bg:         #323236;
+  --card-header-text:       #ececec;
+
+  --lb-name-color:          #ececec;
+  --lb-pts-color:           #5ec9ab;
+  --lb-dash-color:          #5ec9ab;
+  --lb-gold:                #f0b429;
+  --lb-silver:              #9ba8b0;
+  --lb-bronze:              #b87333;
+
+  --composer-border:        #3a3a3e;
+  --composer-bg:            #323236;
+  --composer-placeholder:   #717171;
+  --composer-submit-bg:     #5ec9ab;
+  --composer-submit-text:   #1c1c1e;
+  --composer-attach-bg:     #2a2a2d;
+  --composer-attach-border: #3a3a3e;
+  --composer-attach-text:   #ababab;
+
+  --text-on-surface-primary:   rgba(255, 255, 255, 0.92);
+  --text-on-surface-secondary: rgba(255, 255, 255, 0.70);
+  --text-on-surface-muted:     rgba(255, 255, 255, 0.55);
+  --text-on-surface-faint:     rgba(255, 255, 255, 0.38);
+
+  --surface-gloss:             rgba(255, 255, 255, 0.05);
+  --frame-card-bg-idle:        rgba(255, 255, 255, 0.03);
+  --frame-card-border-idle:    rgba(255, 255, 255, 0.08);
+  --frame-card-shadow-idle:    0 4px 20px rgba(0, 0, 0, 0.35);
+  --frame-card-shadow-active:  0 8px 32px rgba(0, 0, 0, 0.50);
+
+  --safe-white:              #ffffff;
+  --safe-white-secondary:    rgba(255, 255, 255, 0.75);
+  --safe-white-muted:        rgba(255, 255, 255, 0.55);
+  --safe-white-faint:        rgba(255, 255, 255, 0.38);
+  --theme-is-light:          0;
+
+  /* ── Streak Modal ── */
+  --streak-modal-shell-border:      rgba(94, 201, 171, 0.35);
+  --streak-modal-shell-shadow:      0 2px 12px rgba(0,0,0,0.4), 0 0 0 1px rgba(94,201,171,0.08);
+  --streak-modal-divider:           rgba(94, 201, 171, 0.15);
+  --streak-modal-progress-track:    rgba(94, 201, 171, 0.12);
+  --streak-modal-progress-border:   rgba(94, 201, 171, 0.25);
+  --streak-modal-tile-bg:           rgba(94, 201, 171, 0.05);
+  --streak-modal-tile-border:       rgba(94, 201, 171, 0.20);
+  --streak-modal-tile-completed-bg: rgba(94, 201, 171, 0.10);
+  --streak-modal-footer-bg:         rgba(30, 58, 42, 0.65);
+  --streak-modal-footer-border:     rgba(94, 201, 171, 0.18);
+  --streak-modal-section-label:     rgba(94, 201, 171, 0.60);
+  --streak-modal-close-border:      rgba(94, 201, 171, 0.20);
+  --streak-modal-close-hover-bg:    rgba(94, 201, 171, 0.12);
+}
+
+/* ══════════════════════════════════════════════════════
+   SKIN: "arcade" — ARC UI style
+══════════════════════════════════════════════════════ */
+[data-theme="arcade"] {
+  --background:             #0f0b2d;
+  --background-subtle:      #160e38;
+  --surface:                #1a1245;
+  --surface-alt:            #241860;
+
+  --brand-primary:          #00e5c8;
+  --brand-primary-dark:     #00b8a0;
+  --brand-primary-light:    #40ffde;
+  --brand-accent:           #e8ff00;
+  --brand-accent-muted:     #5b21b6;
+  --brand-mint:             #c084fc;
+
+  --text-primary:           #f0ecff;
+  --text-secondary:         #c4b8f0;
+  --text-muted:             #8878cc;
+  --text-inverse:           #0f0b2d;
+  --text-teal:              #00e5c8;
+
+  --border:                 #2e1f7a;
+  --border-subtle:          #1e1558;
+  --border-strong:          #00e5c8;
+
+  --nav-bg:                 #160e38;
+  --nav-border:             #2e1f7a;
+  --nav-text:               #f0ecff;
+  --nav-text-muted:         #8878cc;
+  --nav-shadow:             0 1px 16px rgba(94,23,235,0.35);
+
+  --sidebar-bg:             #0d0930;
+  --sidebar-border:         #2e1f7a;
+  --sidebar-text:           #00e5c8;
+  --sidebar-icon-filter:    invert(80%) sepia(60%) saturate(600%) hue-rotate(140deg) brightness(110%);
+  --sidebar-active-bg:      rgba(0,229,200,0.12);
+  --sidebar-active-text:    #40ffde;
+  --sidebar-active-border:  #00e5c8;
+  --sidebar-divider:        #2e1f7a;
+  --sidebar-branch-text:    #c084fc;
+  --sidebar-branch-dot:     #5b21b6;
+  --sidebar-section-label:  #5b21b6;
+  --sidebar-profile-bg:     rgba(0,229,200,0.06);
+  --sidebar-profile-border: #2e1f7a;
+  --sidebar-profile-text:   #00e5c8;
+  --sidebar-profile-arrow:  #00e5c8;
+
+  --story-tile-bg:          #241860;
+  --story-tile-border:      #5b21b6;
+  --story-add-bg:           #5b21b6;
+  --story-add-icon:         #e8ff00;
+  --story-ring-active:      #00e5c8;
+  --story-ring-seen:        #2e1f7a;
+
+  --card-bg:                #1a1245;
+  --card-border:            #2e1f7a;
+  --card-shadow:            0 2px 20px rgba(94,23,235,0.25);
+  --card-shadow-hover:      0 6px 32px rgba(0,229,200,0.18);
+  --card-header-bg:         #5b21b6;
+  --card-header-text:       #00e5c8;
+
+  --lb-name-color:          #f0ecff;
+  --lb-pts-color:           #00e5c8;
+  --lb-dash-color:          #00e5c8;
+  --lb-gold:                #e8ff00;
+  --lb-silver:              #c084fc;
+  --lb-bronze:              #ff7b00;
+
+  --composer-border:        #2e1f7a;
+  --composer-bg:            #160e38;
+  --composer-placeholder:   #8878cc;
+  --composer-submit-bg:     #00e5c8;
+  --composer-submit-text:   #0f0b2d;
+  --composer-attach-bg:     #1a1245;
+  --composer-attach-border: #2e1f7a;
+  --composer-attach-text:   #c4b8f0;
+
+  --text-on-surface-primary:   rgba(240, 236, 255, 0.95);
+  --text-on-surface-secondary: rgba(196, 184, 240, 0.80);
+  --text-on-surface-muted:     rgba(196, 184, 240, 0.55);
+  --text-on-surface-faint:     rgba(136, 120, 204, 0.60);
+
+  --surface-gloss:             rgba(255, 255, 255, 0.04);
+  --frame-card-bg-idle:        rgba(255, 255, 255, 0.02);
+  --frame-card-border-idle:    rgba(0, 229, 200, 0.12);
+  --frame-card-shadow-idle:    0 4px 20px rgba(94, 23, 235, 0.20);
+  --frame-card-shadow-active:  0 8px 32px rgba(0, 229, 200, 0.15);
+
+  --safe-white:              #f0ecff;
+  --safe-white-secondary:    rgba(240, 236, 255, 0.80);
+  --safe-white-muted:        rgba(196, 184, 240, 0.55);
+  --safe-white-faint:        rgba(136, 120, 204, 0.60);
+  --theme-is-light:          0;
+
+  /* ── Streak Modal ── */
+  --streak-modal-shell-border:      rgba(0, 229, 200, 0.35);
+  --streak-modal-shell-shadow:      0 2px 20px rgba(94,23,235,0.25), 0 0 0 1px rgba(0,229,200,0.08);
+  --streak-modal-divider:           rgba(0, 229, 200, 0.15);
+  --streak-modal-progress-track:    rgba(0, 229, 200, 0.10);
+  --streak-modal-progress-border:   rgba(0, 229, 200, 0.22);
+  --streak-modal-tile-bg:           rgba(0, 229, 200, 0.04);
+  --streak-modal-tile-border:       rgba(0, 229, 200, 0.18);
+  --streak-modal-tile-completed-bg: rgba(0, 229, 200, 0.09);
+  --streak-modal-footer-bg:         rgba(13, 9, 48, 0.80);
+  --streak-modal-footer-border:     rgba(0, 229, 200, 0.18);
+  --streak-modal-section-label:     rgba(0, 229, 200, 0.55);
+  --streak-modal-close-border:      rgba(0, 229, 200, 0.20);
+  --streak-modal-close-hover-bg:    rgba(0, 229, 200, 0.10);
+}
+
+/* ══════════════════════════════════════════════════════
+   SKIN: "nationalu" — National University
+══════════════════════════════════════════════════════ */
+[data-theme="nationalu"] {
+  --background:             #f5f7fc;
+  --background-subtle:      #eaeef8;
+  --surface:                #ffffff;
+  --surface-alt:            #edf0fa;
+
+  --brand-primary:          #1a237e;
+  --brand-primary-dark:     #0d1459;
+  --brand-primary-light:    #283593;
+  --brand-accent:           #f9a825;
+  --brand-accent-muted:     #fdd663;
+  --brand-mint:             #fbc02d;
+
+  --text-primary:           #0d1459;
+  --text-secondary:         #1a237e;
+  --text-muted:             #5c6bc0;
+  --text-inverse:           #ffffff;
+  --text-teal:              #f9a825;
+
+  --border:                 #c5cae9;
+  --border-subtle:          #e8eaf6;
+  --border-strong:          #1a237e;
+
+  --nav-bg:                 #1a237e;
+  --nav-border:             #0d1459;
+  --nav-text:               #ffffff;
+  --nav-text-muted:         #9fa8da;
+  --nav-shadow:             0 1px 6px rgba(13,20,89,0.25);
+
+  --sidebar-bg:             #0d1459;
+  --sidebar-border:         #1a237e;
+  --sidebar-text:           #fdd663;
+  --sidebar-icon-filter:    brightness(0) invert(1) sepia(100%) saturate(300%) hue-rotate(5deg) brightness(0.9);
+  --sidebar-active-bg:      rgba(249,168,37,0.15);
+  --sidebar-active-text:    #f9a825;
+  --sidebar-active-border:  #f9a825;
+  --sidebar-divider:        #1a237e;
+  --sidebar-branch-text:    #fdd663;
+  --sidebar-branch-dot:     #283593;
+  --sidebar-section-label:  #283593;
+  --sidebar-profile-bg:     rgba(249,168,37,0.08);
+  --sidebar-profile-border: #283593;
+  --sidebar-profile-text:   #fdd663;
+  --sidebar-profile-arrow:  #f9a825;
+
+  --story-tile-bg:          #283593;
+  --story-tile-border:      #f9a825;
+  --story-add-bg:           #1a237e;
+  --story-add-icon:         #f9a825;
+  --story-ring-active:      #f9a825;
+  --story-ring-seen:        #c5cae9;
+
+  --card-bg:                #ffffff;
+  --card-border:            #c5cae9;
+  --card-shadow:            0 2px 10px rgba(26,35,126,0.08);
+  --card-shadow-hover:      0 6px 22px rgba(26,35,126,0.16);
+  --card-header-bg:         #1a237e;
+  --card-header-text:       #f9a825;
+
+  --lb-name-color:          #0d1459;
+  --lb-pts-color:           #1a237e;
+  --lb-dash-color:          #1a237e;
+  --lb-gold:                #f9a825;
+  --lb-silver:              #7a8e96;
+  --lb-bronze:              #8a5020;
+
+  --composer-border:        #c5cae9;
+  --composer-bg:            #edf0fa;
+  --composer-placeholder:   #9fa8da;
+  --composer-submit-bg:     #1a237e;
+  --composer-submit-text:   #ffffff;
+  --composer-attach-bg:     #e8eaf6;
+  --composer-attach-border: #c5cae9;
+  --composer-attach-text:   #283593;
+
+  --text-on-surface-primary:   #0d1459;
+  --text-on-surface-secondary: #1a237e;
+  --text-on-surface-muted:     #3949ab;
+  --text-on-surface-faint:     #5c6bc0;
+
+  --surface-gloss:             rgba(0, 0, 0, 0.02);
+  --frame-card-bg-idle:        rgba(26, 35, 126, 0.03);
+  --frame-card-border-idle:    rgba(26, 35, 126, 0.15);
+  --frame-card-shadow-idle:    0 2px 10px rgba(26, 35, 126, 0.08);
+  --frame-card-shadow-active:  0 8px 24px rgba(26, 35, 126, 0.18);
+
+  --safe-white:              #0d1459;
+  --safe-white-secondary:    #1a237e;
+  --safe-white-muted:        #3949ab;
+  --safe-white-faint:        #5c6bc0;
+  --theme-is-light:          1;
+
+  /* ── Streak Modal ── */
+  --streak-modal-shell-border:      #c5cae9;
+  --streak-modal-shell-shadow:      0 2px 10px rgba(26,35,126,0.08);
+  --streak-modal-divider:           #e8eaf6;
+  --streak-modal-progress-track:    #edf0fa;
+  --streak-modal-progress-border:   #c5cae9;
+  --streak-modal-tile-bg:           #edf0fa;
+  --streak-modal-tile-border:       #c5cae9;
+  --streak-modal-tile-completed-bg: #e8eaf6;
+  --streak-modal-footer-bg:         #edf0fa;
+  --streak-modal-footer-border:     #e8eaf6;
+  --streak-modal-section-label:     #5c6bc0;
+  --streak-modal-close-border:      #c5cae9;
+  --streak-modal-close-hover-bg:    #e8eaf6;
+}
+
+/* ──────────────────────────────────────────────────────
+   National U background — subtle navy texture
+   FIX: Removed background-attachment:fixed — it creates a new containing
+   block for position:fixed elements in Safari and some Chromium versions,
+   which can prevent fixed-position portals (like BadgeAchievementModal)
+   from rendering correctly on desktop.
+────────────────────────────────────────────────────── */
+[data-theme="nationalu"] body {
+  background-color: #f5f7fc;
+  background-image:
+    radial-gradient(
+      ellipse 60% 50% at 0% 0%,
+      rgba(26, 35, 126, 0.07) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 100% 100%,
+      rgba(249, 168, 37, 0.08) 0%,
+      transparent 60%
+    );
+  /* background-attachment: fixed — REMOVED: breaks position:fixed portals */
+  background-size: 100% 100%, 100% 100%;
+}
+
+/* ──────────────────────────────────────────────────────
+   Base reset
+────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--brand-accent-muted); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-accent); }
+
+/* ──────────────────────────────────────────────────────
+   Arcade background — ARC UI style
+   FIX: Removed background-attachment:fixed for the same reason as nationalu.
+────────────────────────────────────────────────────── */
+[data-theme="arcade"] body {
+  background-color: #0f0b2d;
+  background-image:
+    radial-gradient(
+      ellipse 75% 60% at 50% -2%,
+      rgba(110, 30, 210, 0.60) 0%,
+      rgba(70,  15, 160, 0.28) 45%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 92% 105%,
+      rgba(55, 10, 130, 0.35) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle,
+      rgba(190, 170, 255, 0.045) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    100% 100%,
+    28px 28px;
+  /* background-attachment: fixed — REMOVED: breaks position:fixed portals */
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LIGHT-THEME WHITE-TEXT SAFETY NET
+══════════════════════════════════════════════════════════════════ */
+
+:root .text-white,
+:root [class*="text-white"],
+[data-theme="nationalu"] .text-white,
+[data-theme="nationalu"] [class*="text-white"] {
+  color: var(--text-on-surface-primary) !important;
+}
+
+:root .card .text-white,
+:root [class*="card"] [style*="color: white"],
+:root [class*="card"] [style*="color:#fff"],
+:root [class*="card"] [style*="color: #fff"],
+:root [class*="card"] [style*="color: rgb(255, 255, 255)"],
+[data-theme="nationalu"] .card .text-white,
+[data-theme="nationalu"] [class*="card"] [style*="color: white"],
+[data-theme="nationalu"] [class*="card"] [style*="color:#fff"],
+[data-theme="nationalu"] [class*="card"] [style*="color: #fff"],
+[data-theme="nationalu"] [class*="card"] [style*="color: rgb(255, 255, 255)"] {
+  color: var(--text-on-surface-primary) !important;
+}
+
+:root .text-white\/90,
+:root .text-white\/80,
+:root .text-white\/70,
+:root .text-white\/60,
+:root .text-white\/50,
+[data-theme="nationalu"] .text-white\/90,
+[data-theme="nationalu"] .text-white\/80,
+[data-theme="nationalu"] .text-white\/70,
+[data-theme="nationalu"] .text-white\/60,
+[data-theme="nationalu"] .text-white\/50 {
+  color: var(--text-on-surface-secondary) !important;
+}
+
+:root [class*="sidebar"] .text-white,
+:root [class*="sidebar"] [style*="color: white"],
+:root [class*="nav"] .text-white,
+:root [class*="nav"] [style*="color: white"],
+:root [class*="card-header"] .text-white,
+:root [class*="card-header"] [style*="color: white"],
+:root [class*="header"] .text-white,
+[data-theme="nationalu"] [class*="sidebar"] .text-white,
+[data-theme="nationalu"] [class*="sidebar"] [style*="color: white"],
+[data-theme="nationalu"] [class*="nav"] .text-white,
+[data-theme="nationalu"] [class*="nav"] [style*="color: white"],
+[data-theme="nationalu"] [class*="card-header"] .text-white,
+[data-theme="nationalu"] [class*="card-header"] [style*="color: white"],
+[data-theme="nationalu"] [class*="header"] .text-white {
+  color: #ffffff !important;
+}
